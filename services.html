@@ -4,133 +4,391 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore interior design services from Varahi Interiors, including modular kitchens, wardrobes, living rooms and complete home interiors.">
+
+    <meta name="description" content="Explore premium interior design services from Varahi Interiors, including modular kitchens, bedrooms, wardrobes and complete home interiors.">
+
     <title>Our Services | Varahi Interiors</title>
-    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #101010;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #080808;
+            border-bottom: 1px solid #b89550;
+            padding: 12px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            width: 145px;
+            height: auto;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d6b36a;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px 65px;
+            background: linear-gradient(135deg, #191919, #080808);
+            border-bottom: 1px solid #6f572c;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            color: #d6b36a;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #dddddd;
+            max-width: 650px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+        .section-heading {
+            text-align: center;
+            padding: 55px 20px 10px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Cinzel', serif;
+            color: #d6b36a;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #bbbbbb;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .services-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 25px 80px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-box {
+            background: #191919;
+            border: 1px solid #514126;
+            border-radius: 8px;
+            padding: 30px 25px;
+            transition: 0.3s ease;
+        }
+
+        .service-box:hover {
+            transform: translateY(-6px);
+            border-color: #d6b36a;
+            box-shadow: 0 8px 25px rgba(214, 179, 106, 0.12);
+        }
+
+        .service-number {
+            color: #d6b36a;
+            font-family: 'Cinzel', serif;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .service-box h3 {
+            color: #e2c47e;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .service-box p {
+            color: #cccccc;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .cta {
+            text-align: center;
+            padding: 65px 20px;
+            background: #1a1a1a;
+            border-top: 1px solid #6f572c;
+        }
+
+        .cta h2 {
+            font-family: 'Cinzel', serif;
+            color: #d6b36a;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #cccccc;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c5a15b;
+            color: #101010;
+            padding: 12px 32px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #e2c47e;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background: #070707;
+            text-align: center;
+            padding: 35px 20px;
+            border-top: 1px solid #514126;
+        }
+
+        footer h3 {
+            color: #d6b36a;
+            font-family: 'Cinzel', serif;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #aaaaaa;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 55px;
+            height: 55px;
+            z-index: 2000;
+        }
+
+        .whatsapp-float img {
+            width: 100%;
+            height: 100%;
+        }
+
+        @media (max-width: 900px) {
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px 18px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .section-heading h2 {
+                font-size: 23px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-box {
+                padding: 25px 20px;
+            }
+
+            .cta h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <header>
-    <div class="container">
-        <a href="index.html">
-            <img src="images/logo.webp" alt="Varahi Interiors Logo" class="logo">
-        </a>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="services.html">Services</a>
-            <a href="portfolio.html">Portfolio</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </div>
+    <a href="index.html">
+        <img src="images/logo.webp" alt="Varahi Interiors Logo" class="logo">
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+    </nav>
 </header>
 
-<section class="page-header">
-    <div class="container">
-        <h1>Our Services</h1>
-        <p>Creating beautiful, functional and inspiring spaces for your lifestyle.</p>
-    </div>
+<section class="hero">
+    <h1>Our Services</h1>
+    <p>Creating beautiful, functional and inspiring spaces for your lifestyle.</p>
 </section>
 
-<section class="services-page">
-    <div class="container">
-        <div class="services-intro">
-            <h2>Our Interior Design Services</h2>
-            <p>
-                At Varahi Interiors, we transform your ideas into beautiful
-                living spaces. From modular kitchens to complete home interiors,
-                we provide creative and practical design solutions.
-            </p>
-        </div>
-
-        <div class="service-grid">
-
-            <article class="service-box">
-                <h3>Modular Kitchen Design</h3>
-                <p>Modern and functional modular kitchens designed with smart storage, elegant finishes and efficient layouts.</p>
-            </article>
-
-            <article class="service-box">
-                <h3>Bedroom Interiors</h3>
-                <p>Beautiful bedroom designs with comfortable layouts, stylish furniture, wardrobes and soothing lighting.</p>
-            </article>
-
-            <article class="service-box">
-                <h3>Wardrobes & Storage</h3>
-                <p>Custom-designed wardrobes and storage solutions that combine functionality with elegant aesthetics.</p>
-            </article>
-
-            <article class="service-box">
-                <h3>Living Room Interiors</h3>
-                <p>Elegant living spaces designed with attractive furniture, beautiful finishes and comfortable layouts.</p>
-            </article>
-
-            <article class="service-box">
-                <h3>TV Units & Media Walls</h3>
-                <p>Modern TV units and entertainment walls designed to enhance the beauty of your living room.</p>
-            </article>
-
-            <article class="service-box">
-                <h3>Crockery & Display Units</h3>
-                <p>Stylish crockery cabinets and display units that add beauty and functionality to your home.</p>
-            </article>
-
-            <article class="service-box">
-                <h3>False Ceiling Design</h3>
-                <p>Creative false ceiling designs that improve the appearance of your interiors and lighting.</p>
-            </article>
-
-            <article class="service-box">
-                <h3>Interior Lighting</h3>
-                <p>Thoughtfully planned lighting solutions to create a warm, welcoming and luxurious atmosphere.</p>
-            </article>
-
-            <article class="service-box">
-                <h3>Pooja Room Designs</h3>
-                <p>Beautiful and peaceful pooja room designs with traditional and modern elements.</p>
-            </article>
-
-            <article class="service-box">
-                <h3>Kids Room Interiors</h3>
-                <p>Creative and functional kids' rooms designed for comfort, learning, storage and play.</p>
-            </article>
-
-            <article class="service-box">
-                <h3>Office & Commercial Interiors</h3>
-                <p>Professional interior design solutions for offices and commercial spaces.</p>
-            </article>
-
-            <article class="service-box">
-                <h3>2D & 3D Design Services</h3>
-                <p>Detailed 2D layouts and realistic 3D visualizations to help you understand your dream interiors.</p>
-            </article>
-
-            <article class="service-box">
-                <h3>Complete Home Interiors</h3>
-                <p>Complete interior design solutions for your home, from planning and design to beautiful finishing touches.</p>
-            </article>
-
-        </div>
-    </div>
+<section class="section-heading">
+    <h2>Our Interior Design Services</h2>
+    <p>
+        At Varahi Interiors, we transform your ideas into beautiful living spaces.
+        From modular kitchens to complete home interiors, we provide creative
+        and practical design solutions.
+    </p>
 </section>
 
-<section class="services-cta">
-    <div class="container">
-        <h2>Let's Design Your Dream Space</h2>
-        <p>Bring your ideas to life with Varahi Interiors.</p>
-        <a href="contact.html" class="btn">Contact Us</a>
+<main class="services-container">
+    <div class="service-grid">
+
+        <article class="service-box">
+            <div class="service-number">01</div>
+            <h3>Modular Kitchen Design</h3>
+            <p>Modern and functional modular kitchens designed with smart storage, elegant finishes and efficient layouts.</p>
+        </article>
+
+        <article class="service-box">
+            <div class="service-number">02</div>
+            <h3>Bedroom Interiors</h3>
+            <p>Beautiful bedroom designs with comfortable layouts, stylish furniture, wardrobes and soothing lighting.</p>
+        </article>
+
+        <article class="service-box">
+            <div class="service-number">03</div>
+            <h3>Wardrobes & Storage</h3>
+            <p>Custom-designed wardrobes and storage solutions that combine functionality with elegant aesthetics.</p>
+        </article>
+
+        <article class="service-box">
+            <div class="service-number">04</div>
+            <h3>Living Room Interiors</h3>
+            <p>Elegant living spaces designed with attractive furniture, beautiful finishes and comfortable layouts.</p>
+        </article>
+
+        <article class="service-box">
+            <div class="service-number">05</div>
+            <h3>TV Units & Media Walls</h3>
+            <p>Modern TV units and entertainment walls designed to enhance the beauty of your living room.</p>
+        </article>
+
+        <article class="service-box">
+            <div class="service-number">06</div>
+            <h3>Crockery & Display Units</h3>
+            <p>Stylish crockery cabinets and display units that add beauty and functionality to your home.</p>
+        </article>
+
+        <article class="service-box">
+            <div class="service-number">07</div>
+            <h3>False Ceiling Design</h3>
+            <p>Creative false ceiling designs that improve the appearance of your interiors and lighting.</p>
+        </article>
+
+        <article class="service-box">
+            <div class="service-number">08</div>
+            <h3>Interior Lighting</h3>
+            <p>Thoughtfully planned lighting solutions to create a warm, welcoming and luxurious atmosphere.</p>
+        </article>
+
+        <article class="service-box">
+            <div class="service-number">09</div>
+            <h3>Pooja Room Designs</h3>
+            <p>Beautiful and peaceful pooja room designs with traditional and modern elements.</p>
+        </article>
+
+        <article class="service-box">
+            <div class="service-number">10</div>
+            <h3>Kids Room Interiors</h3>
+            <p>Creative and functional kids' rooms designed for comfort, learning, storage and play.</p>
+        </article>
+
+        <article class="service-box">
+            <div class="service-number">11</div>
+            <h3>Office & Commercial Interiors</h3>
+            <p>Professional interior design solutions for offices and commercial spaces.</p>
+        </article>
+
+        <article class="service-box">
+            <div class="service-number">12</div>
+            <h3>2D & 3D Design Services</h3>
+            <p>Detailed 2D layouts and realistic 3D visualizations to help you understand your dream interiors.</p>
+        </article>
+
+        <article class="service-box">
+            <div class="service-number">13</div>
+            <h3>Complete Home Interiors</h3>
+            <p>Complete interior design solutions for your home, from planning and design to beautiful finishing touches.</p>
+        </article>
+
     </div>
+</main>
+
+<section class="cta">
+    <h2>Let's Design Your Dream Space</h2>
+    <p>Bring your ideas to life with Varahi Interiors.</p>
+    <a href="contact.html" class="btn">Contact Us</a>
 </section>
 
 <footer>
-    <div class="container">
-        <h3>Varahi Interiors</h3>
-        <p>Transforming Spaces. Elevating Lives.</p>
-        <p>Hyderabad, Telangana</p>
-        <p>+91 9676910746 | +91 7013890451</p>
-        <p>varahiinteriors03@gmail.com</p>
-        <p>© 2026 Varahi Interiors. All Rights Reserved.</p>
-    </div>
+    <h3>Varahi Interiors</h3>
+    <p>Transforming Spaces. Elevating Lives.</p>
+    <p>Hyderabad, Telangana</p>
+    <p>+91 9676910746 | +91 7013890451</p>
+    <p>varahiinteriors03@gmail.com</p>
+    <p>© 2026 Varahi Interiors. All Rights Reserved.</p>
 </footer>
 
 <a href="https://wa.me/917013890451" class="whatsapp-float" target="_blank" rel="noopener">
