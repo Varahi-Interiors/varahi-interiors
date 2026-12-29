@@ -569,6 +569,97 @@ color:#d4af37;
     color:#fff;
 }
 
+/* VARAHI INTERIORS - SERVICES PAGE */
+
+.services-page {
+    background: #111111;
+    color: #ffffff;
+    padding: 140px 7% 80px;
+    min-height: 100vh;
+}
+
+.services-page h2 {
+    color: #d4af37;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 25px;
+}
+
+.services-intro {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    color: #dddddd;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.service-box {
+    background: #1c1c1c;
+    border: 1px solid #b89535;
+    border-radius: 12px;
+    padding: 28px;
+    transition: 0.3s ease;
+}
+
+.service-box:hover {
+    transform: translateY(-7px);
+    border-color: #ffffff;
+    box-shadow: 0 8px 25px rgba(212,175,55,0.2);
+}
+
+.service-number {
+    color: #d4af37;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.service-box h3 {
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    margin: 15px 0;
+}
+
+.service-box p,
+.service-box li {
+    color: #dddddd;
+    line-height: 1.7;
+}
+
+.service-box ul {
+    padding-left: 20px;
+}
+
+.services-cta {
+    text-align: center;
+    margin-top: 60px;
+    padding: 35px;
+    background: #1c1c1c;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+}
+
+@media (max-width: 900px) {
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-page {
+        padding: 120px 5% 60px;
+    }
+}
+
 .copyright{
     margin-top:30px;
     color:#888;
